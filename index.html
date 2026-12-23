@@ -204,7 +204,7 @@ svg{width:100%;height:auto;display:block}svg text{font-size:10px;fill:var(--mut)
 .tag.late{background:var(--c3);color:#fff}
 .ph{background:var(--soft);border:1px solid var(--ln);border-radius:14px;padding:12px 14px 14px 18px;margin:12px 0;box-shadow:inset 6px 0 0 var(--mut)}
 .note{white-space:pre-wrap}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--p);padding:10px 18px;border-radius:99px;z-index:9;max-width:calc(100% - 32px)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--p);padding:10px 18px;border-radius:22px;z-index:9;width:max-content;max-width:calc(100% - 32px)}
 @media(max-width:480px){.tiles{grid-template-columns:repeat(2,1fr)}h1{font-size:48px}.acts{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -320,6 +320,9 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .wkpick input[type=date]{position:absolute!important;inset:0;opacity:0;width:100%!important;height:100%!important;padding:0!important;min-height:0!important}
 .wkpick span{white-space:nowrap}
 
+#net{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:6;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#2A2320;border:1px solid color-mix(in srgb,var(--c6) 55%,transparent);color:#F3F3F3;border-radius:12px;padding:9px 10px 9px 14px;font-size:13.5px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#net[hidden]{display:none}#net span{flex:1;min-width:0}#net .sm{flex:0 0 auto;min-height:36px}
+body:has(#net:not([hidden])) #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}body:has(#net:not([hidden])) main{padding-bottom:160px}
 body.loggedout main,body.loggedout .tabs{display:none!important}
 #auth{position:relative;z-index:2}
 body.loggedout #auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
@@ -522,6 +525,7 @@ label.chk input{width:20px;height:20px;margin:0}
 <nav class="tabs" id="tabs" aria-label="Zakładki"><div><button data-tab="home" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Start</span></button><button data-tab="plan" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M9 18l3-3.5-2-3 3.5-4" stroke-dasharray="2.2 2"/><path d="M12.2 6.5l1.6 1.6M13.8 6.5l-1.6 1.6"/></svg><span>Tydzień</span></button><button data-tab="prog" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 20l6.5-11 4 6 3-4 5.5 9z"/><path d="M9 9V4.5l3 1.3-3 1.3"/></svg><span>Postęp</span></button><button data-tab="his" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h11a2 2 0 0 1 2 2v15H8a3 3 0 0 1-3-3V5a1.5 1.5 0 0 1 1-1.5z"/><path d="M5 17.5a3 3 0 0 1 3-2.5h11"/><path d="M9.5 9l2 2 3.5-3.5"/></svg><span>Historia</span></button><button data-tab="dr" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" style="fill:currentColor"/></svg><span>Drille</span></button><button data-tab="cyc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.6"/><path d="M12 7.4a4.6 4.6 0 0 1 0 9.2"/><path d="M20 12v8.5"/></svg><span>Cykl</span></button></div></nav>
 <section id="v-home"></section><section id="v-add" hidden></section><section id="v-plan" hidden></section><section id="v-prog" hidden></section><section id="v-his" hidden></section><section id="v-dr" hidden></section><section id="v-cyc" hidden></section>
 <div id="sheet" hidden><div class="sheetbg" data-act="close"></div><div class="sheetp" role="dialog" aria-modal="true" aria-label="Podgląd sesji" id="sheetp"></div></div>
+<div id="net" role="status" hidden></div>
 <div id="toast" hidden></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -531,7 +535,7 @@ label.chk input{width:20px;height:20px;margin:0}
 const CFG=window.DZIENNIK_CONFIG||{};
 const SUPABASE_URL=String(CFG.url||'').trim();
 const SUPABASE_KEY=String(CFG.key||'').trim();
-const APPVER='23.12 · 13:35';
+const APPVER='23.12 · 14:10';
 const LS='climb.sessions.v1',LSC='climb.cycles.v1';
 const COL=[['--c1','Zielony'],['--c2','Żółty'],['--c3','Czerwony'],['--c4','Fioletowy'],['--c5','Niebieski'],['--c6','Pomarańczowy'],['--c7','Turkusowy'],['--c8','Różowy']];
 const TY=['Capacity','Limit','Tindeq','Tension Board','Kilter Board','Technika','Skały','Inne'],BOARDS=['Tension Board','Kilter Board'];
@@ -565,7 +569,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0');
 const D=s=>new Date(s+'T12:00:00'),ds=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return ds(d)},diff=(a,b)=>Math.round((D(b)-D(a))/864e5);
-const T=ds(new Date()),wk=s=>add(s,-D(s).getDay());
+let T=ds(new Date());const wk=s=>add(s,-D(s).getDay());
 const fd=s=>s.slice(8,10)+'.'+s.slice(5,7),fdw=s=>WD[D(s).getDay()]+' '+fd(s);
 const esc=t=>String(t??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const sum=a=>a.reduce((x,y)=>x+(y||0),0),bySD=(a,b)=>a.s.localeCompare(b.s);
@@ -594,18 +598,66 @@ let sb=null,USER=null;
 const okCfg=()=>/^https:\/\/.+\.supabase\.co/.test(SUPABASE_URL)&&SUPABASE_KEY.length>20;
 function loadLocal(){S=[];C=fixC(defC())}
 const now=()=>new Date().toISOString();
-async function put(s){s=clone(s);const i=S.findIndex(x=>x.id==s.id);i<0?S.push(s):S[i]=s;renderData();
- const {error}=await sb.from('sessions').upsert({user_id:USER.id,id:s.id,data:s,updated_at:now()});if(error)toast('Nie udało się zapisać. Sprawdź internet i spróbuj ponownie.')}
-async function putMany(arr){arr.forEach(s=>{const i=S.findIndex(x=>x.id==s.id);i<0?S.push(s):S[i]=s});renderData();
- const {error}=await sb.from('sessions').upsert(arr.map(s=>({user_id:USER.id,id:s.id,data:s,updated_at:now()})));if(error)toast('Nie udało się zapisać wszystkich sesji.');return !error}
-async function del(id){S=S.filter(x=>x.id!=id);renderData();const {error}=await sb.from('sessions').delete().eq('user_id',USER.id).eq('id',id);if(error)toast('Nie udało się usunąć. Spróbuj ponownie.')}
-async function putC(k){renderData();if(k||!cdirty){cdirty=false;cycleView()}
- const {error}=await sb.from('user_state').upsert({user_id:USER.id,data:clone(C),updated_at:now()});if(error)toast('Nie udało się zapisać ustawień cyklu.')}
-async function loadUserData(){const [a,b]=await Promise.all([sb.from('sessions').select('id,data').eq('user_id',USER.id),sb.from('user_state').select('data').eq('user_id',USER.id).maybeSingle()]);
- if(a.error||b.error){toast('Nie udało się wczytać danych. Odśwież stronę.');return}
- S=(a.data||[]).map(r=>norm({...r.data,id:r.id}));
- if(b.data&&b.data.data&&b.data.data.cycles){C=fixC(b.data.data)}else{C=fixC(defC());await sb.from('user_state').upsert({user_id:USER.id,data:C,updated_at:now()})}
- cdirty=false;Cd=null;form(null,'new');renderData();cycleView()}
+/* Każda zmiana najpierw trafia do telefonu (localStorage), potem do bazy. Bez internetu czeka w kolejce i wysyła się sama.
+   Q.s: id -> sesja (null = usunięta), Q.c: ustawienia cyklu albo null. BASE: ostatnia znana wersja C z bazy, do łączenia zmian z kilku urządzeń. */
+let Q={s:{},c:null},BASE=null,LOADED=false,OFF=false,lastSync=0,rev=0,storeOk=true,flushP=null,syncP=null,REC=/type=recovery/.test(location.hash);
+const eqJ=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},ldel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const kCache=u=>'climb.cache.'+u.id,kQ=u=>'climb.q.'+u.id+'.',kQC=u=>'climb.qc.'+u.id;
+const pend=()=>Object.keys(Q.s).length+(Q.c?1:0),zm=n=>n==1?'1 zmiana czeka':n%10>1&&n%10<5&&(n%100<12||n%100>14)?n+' zmiany czekają':n+' zmian czeka';
+function readQ(u){const q={s:{},c:null},pre=kQ(u);try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(pre)){const v=jget(k);if(v&&'d' in v)q.s[k.slice(pre.length)]=v.d}}}catch(e){}const c=jget(kQC(u));if(c&&c.cycles)q.c=c;return q}
+function saveCache(){if(USER&&LOADED)lset(kCache(USER),{S,C,base:BASE})}
+function qS(id,d){rev++;Q.s[id]=d;storeOk=lset(kQ(USER)+id,{d})}
+function qC(){rev++;Q.c=clone(C);storeOk=lset(kQC(USER),Q.c)}
+/* łączenie ustawień: część zmieniona tutaj zostaje, reszta z bazy */
+function merge3(base,mine,srv){const o={};new Set([...Object.keys(srv),...Object.keys(mine)]).forEach(k=>{const v=eqJ(mine[k],base[k])?srv[k]:mine[k];if(v!==undefined)o[k]=clone(v)});return o}
+const live=async u=>{const {data}=await sb.auth.getSession();return !!(data&&data.session&&data.session.user&&data.session.user.id==u.id)};
+async function flushOnce(u){
+ const snap=Object.entries(Q.s).map(([id,d])=>[id,d,JSON.stringify(d)]),ups=snap.filter(x=>x[1]),dels=snap.filter(x=>!x[1]).map(x=>x[0]);
+ const sent=ids=>{snap.filter(x=>ids.includes(x[0])).forEach(([id,,j])=>{if(id in Q.s&&JSON.stringify(Q.s[id])===j){delete Q.s[id];ldel(kQ(u)+id)}})};
+ for(let i=0;i<ups.length;i+=200){const part=ups.slice(i,i+200),{error}=await sb.from('sessions').upsert(part.map(([id,d])=>({user_id:u.id,id,data:d,updated_at:now()})));if(USER!==u||error)return false;sent(part.map(x=>x[0]))}
+ for(const id of dels){const {error}=await sb.from('sessions').delete().eq('user_id',u.id).eq('id',id);if(USER!==u||error)return false;sent([id])}
+ if(Q.c){const mine=clone(Q.c),r=await sb.from('user_state').select('data').eq('user_id',u.id).maybeSingle();if(USER!==u||r.error)return false;
+  const srv=r.data&&r.data.data,out=srv&&srv.cycles?merge3(BASE||fixC(defC()),mine,srv):mine;
+  const {error}=await sb.from('user_state').upsert({user_id:u.id,data:out,updated_at:now()});if(USER!==u||error)return false;
+  if(eqJ(Q.c,mine)){Q.c=null;ldel(kQC(u));if(!eqJ(out,mine)){C=fixC(clone(out));renderData();if(!cdirty)cycleView()}}
+  else{C=fixC(merge3(mine,C,out));Q.c=clone(C);lset(kQC(u),Q.c)}
+  BASE=clone(out)}
+ return true}
+function flush(){if(flushP)return flushP;const u=USER;if(!u||!sb)return Promise.resolve(false);if(!pend())return Promise.resolve(true);
+ return flushP=(async()=>{try{if(!await live(u)||USER!==u)return false;let n=0;while(pend()&&n++<20)if(!await flushOnce(u))return false;return !pend()}catch(e){return false}})().then(ok=>{flushP=null;if(USER===u){OFF=!ok;saveCache();netBar()}return ok})}
+async function push(){saveCache();const ok=await flush();if(!ok&&USER)toast(storeOk?'Zapisane w telefonie, wyślę później':'Nie udało się wysłać ani zapisać w telefonie. Nie zamykaj aplikacji, dopóki nie wróci internet.');return ok}
+const canEdit=()=>{if(LOADED&&USER)return true;toast('Dane jeszcze się nie wczytały. Spróbuj za chwilę.');return false};
+async function put(s){if(!canEdit())return;s=clone(s);const i=S.findIndex(x=>x.id==s.id);i<0?S.push(s):S[i]=s;qS(s.id,s);renderData();return push()}
+async function putMany(arr){if(!canEdit())return;arr.forEach(s=>{const i=S.findIndex(x=>x.id==s.id);i<0?S.push(s):S[i]=s;qS(s.id,clone(s))});renderData();return push()}
+async function del(id){if(!canEdit())return;S=S.filter(x=>x.id!=id);qS(id,null);renderData();return push()}
+async function putC(k){if(!canEdit())return;qC();renderData();if(k||!cdirty){cdirty=false;cycleView()}return push()}
+async function fetchData(u){try{if(!await live(u))return null;const [a,b]=await Promise.all([sb.from('sessions').select('id,data').eq('user_id',u.id),sb.from('user_state').select('data').eq('user_id',u.id).maybeSingle()]);
+ if(a.error||b.error)return null;const c=b.data&&b.data.data;return {S:(a.data||[]).map(r=>norm({...r.data,id:r.id})),C:c&&c.cycles?c:null}}catch(e){return null}}
+function firstShow(){LOADED=true;cdirty=false;Cd=null;document.body.classList.remove('loggedout');$('#auth').innerHTML='';form(null,'new');renderData();cycleView();show('home')}
+/* wyślij zaległe zmiany, potem pobierz aktualne dane */
+function sync(){if(syncP)return syncP;const u=USER;if(!u||!sb)return Promise.resolve(false);
+ return syncP=(async()=>{await flush();if(USER!==u)return false;const rv=rev,r=await fetchData(u);if(USER!==u)return false;
+  if(!r||(!r.C&&BASE)){OFF=true;if(!LOADED)offView();netBar();return false}
+  OFF=false;lastSync=Date.now();
+  if(LOADED&&rev!=rv){netBar();return true}
+  const s0=JSON.stringify([S,C]);let nS=r.S;Object.entries(Q.s).forEach(([id,d])=>{nS=nS.filter(x=>x.id!=id);if(d)nS.push(d)});
+  if(r.C){const c=fixC(clone(r.C));if(Q.c){C=fixC(merge3(BASE||fixC(defC()),Q.c,c));Q.c=clone(C);lset(kQC(u),Q.c)}else C=c;BASE=clone(c)}
+  else{C=fixC(Q.c?clone(Q.c):defC());Q.c=clone(C);lset(kQC(u),Q.c)}
+  S=nS;if(!LOADED)firstShow();else if(JSON.stringify([S,C])!=s0){renderData();if(!cdirty&&!$('#v-cyc').contains(document.activeElement))cycleView()}
+  saveCache();netBar();if(pend())flush();return true})().catch(()=>false).then(x=>{syncP=null;return x})}
+function netBar(){const e=$('#net'),n=pend();if(!e)return;const on=LOADED&&USER&&(OFF||n>0&&!flushP);e.hidden=!on;if(on)e.innerHTML=`<span><b>Brak połączenia z bazą.</b> ${n?zm(n)+' na wysłanie. '+(storeOk?'Nic nie przepadnie.':'Nie zamykaj aplikacji.'):'Widzisz dane zapisane w telefonie.'}</span><button type="button" class="sm" id="netgo">Połącz</button>`}
+const waitView=()=>{document.body.classList.add('loggedout');$('#auth').innerHTML='<div class="acard"><p class="atag">Dziennik wspinaczkowy</p><p class="amsg" role="status">Wczytuję Twoje dane…</p></div>'};
+const offView=()=>{document.body.classList.add('loggedout');$('#auth').innerHTML='<div class="acard"><p class="atag">Dziennik wspinaczkowy</p><h1>Brak połączenia</h1><p>Nie mogę wczytać Twojego dziennika.</p><p class="mut">Sprawdź internet. Jeśli inne strony działają, baza danych może być chwilowo wyłączona. Zapisane sesje zostają w bazie.</p><button type="button" class="go" id="netgo" style="width:100%;margin-top:14px">Spróbuj ponownie</button></div>'};
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#netgo');if(!b)return;b.disabled=true;b.textContent='Łączę…';const ok=USER?await sync():await checkAuth();if(ok&&LOADED)toast('Połączono. Wszystko zapisane.');else if(b.isConnected){b.disabled=false;b.textContent=LOADED?'Połącz':'Spróbuj ponownie'}else netBar()});
+/* nowy dzień i powrót do aplikacji */
+function tick(){const n=ds(new Date());if(n==T)return;const o=T;T=n;if(weekOff)weekOff-=Math.round(diff(wk(o),wk(n))/7);if(CAL.day==o){if(CAL.m==o.slice(0,7))CAL.m=n.slice(0,7);CAL.day=n}
+ if(!USER||!LOADED)return;
+ if(!dirty&&(F.mode=='new'||!F.mode))form(null,'new');else{const d=$('#date'),q=document.querySelectorAll('#v-add [data-setdate]');if(d)d.max=T;q.forEach((x,i)=>{const v=add(T,-i);x.dataset.setdate=v;x.querySelector('small').textContent=fdw(v);x.setAttribute('aria-pressed',!!d&&d.value==v)})}
+ renderData();if(!cdirty)cycleView()}
+function wake(force){tick();if(document.hidden||!sb)return;if(!USER){if($('#netgo'))checkAuth();return}if(force||OFF||pend()||Date.now()-lastSync>12e4)sync()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});window.addEventListener('pageshow',()=>wake());window.addEventListener('focus',()=>wake());window.addEventListener('online',()=>wake(1));
+setInterval(()=>{tick();if(!document.hidden&&sb&&(OFF||(USER&&pend())||(!USER&&$('#netgo'))))wake()},2e4);
 
 /* ---------- header ---------- */
 function head(){const cy=cyc(),ps=[...cy.phases].sort(bySD),p=phOf(T,cy);let h='',rb='';
@@ -835,7 +887,7 @@ function authView(mode,msg,err){const A=$('#auth');document.body.classList.add('
  ${mode=='login'?'<button type="button" class="alink" data-amode="reset">Nie pamiętasz hasła?</button>':''}${mode=='reset'?'<button type="button" class="alink" data-amode="login">Wróć do logowania</button>':''}</form>`;
  const f=$('#aemail')||$('#apass');f&&f.focus()}
 function amsg(t,err){const m=$('#amsg');if(m){m.textContent=t;m.classList.toggle('err',!!err)}}
-const PLERR=e=>{const m=(e&&e.message||'').toLowerCase();if(m.includes('invalid login'))return 'Nieprawidłowy e-mail lub hasło.';if(m.includes('already registered')||m.includes('already been registered'))return 'Konto z tym adresem już istnieje. Zaloguj się.';if(m.includes('email not confirmed'))return 'Potwierdź adres e-mail linkiem z wiadomości, potem się zaloguj.';if(m.includes('password')&&m.includes('characters'))return 'Hasło jest za krótkie.';if(m.includes('rate limit'))return 'Za dużo prób. Odczekaj chwilę.';if(m.includes('failed to fetch')||m.includes('network'))return 'Brak połączenia z serwerem. Sprawdź internet i adres projektu Supabase.';return 'Coś poszło nie tak: '+(e&&e.message||'spróbuj ponownie')+'.'};
+const PLERR=e=>{const m=(e&&e.message||'').toLowerCase();if(m.includes('invalid login'))return 'Nieprawidłowy e-mail lub hasło.';if(m.includes('already registered')||m.includes('already been registered'))return 'Konto z tym adresem już istnieje. Zaloguj się.';if(m.includes('email not confirmed'))return 'Potwierdź adres e-mail linkiem z wiadomości, potem się zaloguj.';if(m.includes('password')&&m.includes('characters'))return 'Hasło jest za krótkie.';if(m.includes('rate limit'))return 'Za dużo prób. Odczekaj chwilę.';if(/failed to fetch|load failed|network|abort|timeout|fetch/.test(m)||(e&&e.name=='AuthRetryableFetchError'))return 'Nie mogę połączyć się z bazą. Sprawdź internet i spróbuj ponownie. Jeśli inne strony działają, baza może być chwilowo wyłączona.';return 'Coś poszło nie tak: '+(e&&e.message||'spróbuj ponownie')+'.'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-amode]');if(b)authView(b.dataset.amode)});
 document.addEventListener('submit',async e=>{if(e.target.id!='aform')return;e.preventDefault();const mode=e.target.dataset.mode,em=($('#aemail')||{}).value,pw=($('#apass')||{}).value,pw2=($('#apass2')||{}).value,btn=e.target.querySelector('.go');
  if(mode!='newpass'&&!/^\S+@\S+\.\S+$/.test((em||'').trim())){amsg('Wpisz poprawny adres e-mail.',1);return}
@@ -846,16 +898,26 @@ document.addEventListener('submit',async e=>{if(e.target.id!='aform')return;e.pr
  try{if(mode=='login')r=await sb.auth.signInWithPassword({email:em.trim(),password:pw});
   else if(mode=='signup'){r=await sb.auth.signUp({email:em.trim(),password:pw,options:{emailRedirectTo:location.origin+location.pathname}});if(!r.error&&!r.data.session){authView('login','Konto założone. Kliknij link w e-mailu, który właśnie wysłaliśmy, a potem się zaloguj.');return}}
   else if(mode=='reset'){r=await sb.auth.resetPasswordForEmail(em.trim(),{redirectTo:location.origin+location.pathname});if(!r.error){amsg('Jeśli konto istnieje, wysłaliśmy link do zmiany hasła.');btn.disabled=false;return}}
-  else if(mode=='newpass'){r=await sb.auth.updateUser({password:pw});if(!r.error){history.replaceState(null,'',location.pathname);toast('Hasło zmienione');}}}
+  else if(mode=='newpass'){r=await sb.auth.updateUser({password:pw});if(!r.error){REC=false;history.replaceState(null,'',location.pathname);toast('Hasło zmienione');onUser(r.data.user)}}}
  catch(er){r={error:er}}
  btn.disabled=false;if(r&&r.error)amsg(PLERR(r.error),1)});
-async function onUser(u){if(u&&USER&&u.id==USER.id)return;USER=u;
- if(!u){S=[];C=fixC(defC());authView('login');return}
- document.body.classList.remove('loggedout');$('#auth').innerHTML='';loadLocal();renderData();show('home');await loadUserData();show('home')}
-async function initAuth(){if(!okCfg()||!window.supabase){authView('login');return}
- sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- sb.auth.onAuthStateChange((ev,ses)=>{if(ev=='PASSWORD_RECOVERY'){USER=ses&&ses.user;authView('newpass');return}setTimeout(()=>onUser(ses?ses.user:null),0)});
- const {data}=await sb.auth.getSession();if(!/type=recovery/.test(location.hash))onUser(data.session?data.session.user:null)}
+async function onUser(u){if(REC)return;if(u&&USER&&u.id==USER.id){USER.email=u.email;if(!lastSync||OFF)sync();return}
+ const old=USER;USER=u?{id:u.id,email:u.email}:null;LOADED=false;OFF=false;lastSync=0;BASE=null;Q={s:{},c:null};loadLocal();netBar();
+ if(!u){if(old)ldel(kCache(old));ldel('climb.user');authView('login');return}
+ lset('climb.user',USER);fromCache();await sync()}
+/* od razu pokaż dane zapisane w telefonie, świeże dociągną się w tle */
+function fromCache(){const c=jget(kCache(USER));Q=readQ(USER);if(c&&c.C&&c.C.cycles&&Array.isArray(c.S)){S=c.S;C=fixC(c.C);BASE=c.base||null;Object.entries(Q.s).forEach(([id,d])=>{S=S.filter(x=>x.id!=id);if(d)S.push(d)});if(Q.c)C=fixC(clone(Q.c));firstShow()}else waitView()}
+async function checkAuth(){let r;try{r=await sb.auth.getSession()}catch(e){r={error:e,data:{}}}const ses=r.data&&r.data.session;if(REC){if(!ses&&!r.error){REC=false;await onUser(null)}return false}
+ if(ses){await onUser(ses.user);return LOADED&&!OFF}
+ if(r.error&&/retryable|fetch|network|abort/i.test((r.error.name||'')+' '+(r.error.message||''))){OFF=true;if(!LOADED)offView();netBar();return false}
+ await onUser(null);return false}
+async function initAuth(){if(!okCfg()||!window.supabase){if(okCfg())offPage();else authView('login');return}
+ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{global:{fetch:(u,o={})=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),15e3);return fetch(u,{...o,signal:a.signal}).finally(()=>clearTimeout(t))}}});
+ sb.auth.onAuthStateChange((ev,ses)=>{if(ev=='PASSWORD_RECOVERY'){REC=true;authView('newpass');return}if(ses)setTimeout(()=>onUser(ses.user),0);else if(ev=='SIGNED_OUT')setTimeout(()=>onUser(null),0)});
+ const lu=jget('climb.user');let tok=false;try{tok=Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))}catch(e){}
+ if(!REC){if(lu&&lu.id&&tok){USER=lu;fromCache()}else if(tok)waitView()}
+ await checkAuth()}
+const offPage=()=>{offView();$('#netgo').addEventListener('click',e=>{e.stopPropagation();location.reload()})};
 
 /* ---------- unsaved session draft ---------- */
 let dirty=false,draftT=null;const dKey=()=>'climb.draft.'+(USER?USER.id:'anon');
@@ -1292,7 +1354,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  else if(a=='newses')openDraft();
  else if(a=='archnew'){if(dirty&&!b.dataset.arm){b.dataset.arm=1;b.textContent='Masz niezapisaną sesję. Kliknij, żeby ją porzucić';return}clearDraft();form(null,'archive');dirty=false;show('add')}
  else if(a=='dropdraft'){if(b.dataset.arm){clearDraft();form(null,'new');homeView();toast('Odrzucono niezapisaną sesję')}else{b.dataset.arm=1;b.textContent='Na pewno?'}}
- else if(a=='logout'){if(b.dataset.arm){sb.auth.signOut()}else{b.dataset.arm=1;b.textContent='Na pewno?'}}
+ else if(a=='logout'){if(b.dataset.arm){sb.auth.signOut().then(r=>{if(r&&r.error){head();toast('Nie udało się wylogować. Sprawdź internet.')}})}else{b.dataset.arm=1;b.textContent=pend()?'Niewysłane: '+pend()+'. Wylogować?':'Na pewno?'}}
  else if(a=='tqfill'){$('#tl').value=b.dataset.l;$('#tr').value=b.dataset.r}
  else if(a=='addrk')$('#rkrows').insertAdjacentHTML('beforeend',rkRow());
  else if(a=='rmrk'){const r=b.closest('.rkr');if(document.querySelectorAll('#rkrows .rkr').length>1)r.remove();else{r.querySelector('.rk-name').value='';r.querySelector('.rk-tries').value=''}}
